@@ -9,6 +9,18 @@ write reference:
 - mailfetch - tempmail.io.vn
 
 to do:
+- vookmail.com
+- tmailku.com
+- ti.io.vn
+- tempmailnet.com
+- tempmail.beer
+- tempinboxes.com
+- nitromail.co
+- mailware.app
+- mailnova.space
+- mail-mx.org
+- kuyang.id
+- howtageek.com
 
 **ERROR CODES:**
 - [C] NXDOMAIN: domain doesn't exist
@@ -336,6 +348,7 @@ N bofhland.org [NXDOMAIN]
 N breakthur.com [parked]
 N burnserver.com [NXDOMAIN]
 N best-tempmail.com [broken] (all domains bounce, mx mymailserver.site)
+N burnermail.pro [3 domains]
 
 N chat-tempmail.com [signup]
 N crazymailing.com [4 domains]
@@ -375,6 +388,8 @@ N cuiqiu.com [signup]
 N czarymary.pl [ntm]
 N clova.email [signup]
 N cleantempmail.com [turnstile]
+N cair.eu.cc [3 domains]
+N cecey.my.id [3 domains]
 
 N dropmailer.net [parked]
 N dispoemail.org [2 domains]
@@ -453,6 +468,7 @@ N desigroup.buzz [1 domain]
 N doai.email [3 domains]
 N driftz.net [slow]
 N duckzmail.com [broken]
+N destroy.network [turnstile]
 
 N emltmp.com [serverr]
 N easytrashmail.eu [serverr]
@@ -627,6 +643,7 @@ N gravityengine.cc [serverr]
 N gridhost.com [ntm]
 N guzel.net.tr [ntm]
 N getmx.com [signup]
+N gocloudio.com [ntm]
 
 N harakirimail.com [1 domain]
 N haribu.net [1 domain]
@@ -685,6 +702,7 @@ N isp-inter.net [NXDOMAIN]
 N iwhisky.cz [slop]
 N inbox.kakashi.my.id [serverr]
 N inbox.seyha.studio [signup]
+N inboxdome.com [1 domain]
 
 N jonasleo.top [broken] (inrmail.info) (same temp-mailo.org)
 N jjk.app [WAF]
@@ -958,6 +976,11 @@ N mail-fake.com [UAM]
 N mail-temp.com [UAM]
 N mail.heavenprem.com [NXDOMAIN]
 N mail.premiumindigital.site [serverr]
+N mail.prism.uno [1 domain]
+N mail.zhiyufangzhou.cn [signup]
+N mail4u.sbs [timeout]
+N mailpawforfun.my.id [3 domains]
+N mgs-mail.my.id [2 domains]
 
 N notletters.com [signup]
 N noopmail.org [nosel]
@@ -991,6 +1014,8 @@ N nomorespamemails.com [NXDOMAIN]
 N nospam.ze.tc [NXDOMAIN]
 N neo.space [ntm]
 N net-bizz.com [serverr]
+N nomail.goole.my.id [3 domains]
+N noxtemp.xyz [3 domains]
 
 N onesecmail.xyz [parked]
 N onetimeinbox.com [4 domains]
@@ -1051,6 +1076,7 @@ N priyohost.net [ntm]
 N psycho.email [UAM]
 N patacrew.com [timeout]
 N pntr.dev [ntm]
+N pickymail.me [4 domains]
 
 N quickemail.xyz [nosel]
 N quick-inbox.com [NXDOMAIN]
@@ -1084,6 +1110,7 @@ N rack-host.net [ntm]
 N recoverhost.com [NXDOMAIN]
 N regery.net [NXDOMAIN]
 N rejecthost.com [NXDOMAIN]
+N rapidinbox.app [2 domains]
 
 N segamail.com [1 domain]
 N spamok.com [1 domain]
@@ -1177,6 +1204,8 @@ N spymail.one [serverr]
 N stableserver.net [serverr]
 N stememail.com [NXDOMAIN]
 N syncmail.host [signup]
+N supplyapk.com [1 domain]
+N syns4033mail.dev [3 domains]
 
 N temp2mail.top [timeout]
 N tmail.delivery [signup]
@@ -1708,6 +1737,16 @@ N tmailcloud.my.id [2 domains]
 N tempm.com [UAM]
 N tempmail.ai [broken] (paid custom addresses)
 N tempmail.tw [broken]
+N temp.ollamahub.space [nosel]
+N tempikwenakbanget.surelkilat.my.id [3 domains]
+N tempmail.arahbaru.biz.id [3 domains]
+N tempmail.loan [nosel]
+N tempmail.mediaku.co.id [2 domains]
+N tempmailboxes.com [3 domains]
+N tempmailcode.com [1 domain]
+N tempmaill.tech [serverr]
+N tempmailsuko.shop [weird] (renderslop)
+N tmail.wibucrypto.pro [NXDOMAIN]
 
 N unlimitmail.com [signup]
 N unstablemail.com [NXDOMAIN]
@@ -1750,6 +1789,7 @@ N vietxf.com [serverr]
 N v6.army [NXDOMAIN]
 N volkai.cloud [serverr]
 N voltmail.my.id [1 domain]
+N vn.mail.box [NXDOMAIN]
 
 N wp-temp-mail.com [slop]
 N wabblywabble.com [NXDOMAIN]
@@ -1808,6 +1848,7 @@ N yomail.info [serverr]
 N yopmail.net [mirror] (yopmail.com)
 N ypmail.webarnak.fr.eu.org [NXDOMAIN]
 N yurtmail.com [NXDOMAIN]
+N yisenmail.cc [NXDOMAIN]
 
 N zemail.me [2 domains]
 N zhimail.xyz [4 domains] (laravel)
@@ -1832,3 +1873,4 @@ N zxcs.nl [blank]
 N zaxgmail.com [signup]
 N zurastore.my.id [1 domain]
 N zeroinbox.biz.id [NXDOMAIN]
+N zick-mail.casa [signup]
