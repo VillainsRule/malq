@@ -164,6 +164,7 @@ Y sengare.art
 Y osakan.tokyo
 Y iwanta.email
 Y tmail.fomayan.org
+Y email-temporaire.fr
 
 N 0mail.pro [NXDOMAIN]
 N 0mail.app [1 domain]
@@ -472,7 +473,6 @@ N destroy.network [turnstile]
 
 N emltmp.com [serverr]
 N easytrashmail.eu [serverr]
-N email-temporaire.fr [slow]
 N ese.kr [unstable]
 N eml.monster [signup]
 N emailondeck.com [hcaptcha]
@@ -919,7 +919,7 @@ N mamanjaya.my.id [signup]
 N mymbg.my.id [4 domains]
 N mail.fishimei.cn [signup]
 N mail.515219.xyz [signup]
-N mail.5x.to [server]
+N mail.5x.to [serverr]
 N mail15mins.uk [1 domain]
 N mailbox.org [signup]
 N mailings.live [1 domain]
@@ -1676,7 +1676,7 @@ N temperalmail.in [redirect] (freetemporarymail.com)
 N tempfastmail.site [1 domain]
 N tempgo.email [3 domains]
 N tempinbox.dev [turnstile]
-N tempmail.chat [1 doman]
+N tempmail.chat [1 domain]
 N tempmail.edu.gr [1 domain]
 N tempmail.rovixcloud.com [4 domains]
 N tempmail.sahildash.dev [1 domain]

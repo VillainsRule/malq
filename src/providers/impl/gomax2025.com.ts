@@ -2,7 +2,7 @@ import { fish } from '@/util/util';
 
 import type { Mail, ProviderImpl } from '../Provider';
 
-export default class cheapluxurymail$xyz implements ProviderImpl {
+export default class gomax2025$com implements ProviderImpl {
     $apiKey = '';
 
     async getDomains(): Promise<string[]> {

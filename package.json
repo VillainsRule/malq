@@ -7,6 +7,7 @@
         "dev": "bun --watch src/main.ts",
         "pull": "git pull && bun i && systemctl restart malq",
         "inbox": "bun tests/inbox.ts",
+        "health": "bun tests/health.ts",
         "resend": "bun tests/resend.ts",
         "send": "bun tests/send.ts",
         "webext": "bun webext/server.ts",

@@ -2,52 +2,59 @@ import { fish } from '@/util/util';
 
 import type { Mail, ProviderImpl } from '../Provider';
 
+const api = 'https://api.tempmail.io.vn/v1';
+const headers = { 'accept': 'application/json', 'content-type': 'application/json', 'origin': 'https://tempmail.io.vn', 'referer': 'https://tempmail.io.vn/' };
+
 export default class tempmail$io$vn implements ProviderImpl {
     bodies: Record<string, string> = {};
 
-    async getDomains(): Promise<string[]> {
-        const req = await fish('https://tempmail.io.vn');
-        const res = await req.text();
+    $token = '';
 
-        const matchedDomains = res.match(/<option value="(.*?)">/g) || [];
-        return matchedDomains.map(d => d.match(/<option value="(.*?)">/)![1]);
+    async getDomains(): Promise<string[]> {
+        const req = await fish(`${api}/domains`, { headers });
+        const res = await req.json() as { domains: { name: string }[] };
+
+        return res.domains.map(d => d.name);
     }
 
-    async createInbox(_address: string): Promise<void> {
-        void 0;
+    async createInbox(address: string): Promise<void> {
+        const [alias, domain] = address.split('@');
+
+        const req = await fish(`${api}/inboxes`, { method: 'POST', headers, body: JSON.stringify({ alias, domain }) });
+        const res = await req.json() as { token?: string, error?: { message?: string } };
+        if (!res.token) throw new Error(`tempmail.io.vn inbox creation failed: ${res.error?.message ?? req.status}`);
+
+        this.$token = res.token;
     }
 
     async getMail(address: string): Promise<Mail[]> {
-        const req = await fish(`https://temp-mail.louisnguyen198x.workers.dev/emails/${encodeURIComponent(address)}`);
+        const req = await fish(`${api}/inboxes/${encodeURIComponent(this.$token)}/messages`, { headers });
         const res = await req.json() as {
-            result: {
+            messages: {
                 id: string,
-                from_address: string,
-                to_address: string,
+                from: string,
                 subject: string,
-                received_at: number
+                preview?: string,
+                receivedAt: string
             }[]
         };
 
-        const returnableMail: Mail[] = res.result.map((email) => ({
-            id: email.id,
-            from: email.from_address,
-            to: email.to_address,
-            subject: email.subject,
-            body: this.bodies[email.id] || '',
-            date: email.received_at * 1000
+        return Promise.all(res.messages.map(async (email) => {
+            if (!this.bodies[email.id]) {
+                const bodyReq = await fish(`${api}/inboxes/${encodeURIComponent(this.$token)}/messages/${encodeURIComponent(email.id)}`, { headers });
+                const bodyRes = await bodyReq.json() as { content?: string, html?: string, text?: string };
+                const body = bodyRes.html || bodyRes.content || bodyRes.text || '';
+                if (body) this.bodies[email.id] = body;
+            }
+
+            return {
+                id: email.id,
+                from: email.from,
+                to: address,
+                subject: email.subject,
+                body: this.bodies[email.id] || email.preview || '',
+                date: new Date(email.receivedAt).getTime()
+            };
         }));
-
-        const finalMail: Mail[] = await Promise.all(returnableMail.map(async (e) => {
-            if (!e.body && e.id) await fish(`https://temp-mail.louisnguyen198x.workers.dev/inbox/${e.id}`).then(async (bodyReq) => {
-                const bodyRes = await bodyReq.json() as { result: { text_content: string, html_content: string } };
-                e.body = bodyRes.result.text_content || bodyRes.result.html_content;
-                this.bodies[e.id!] = e.body;
-            });
-
-            return e;
-        }));
-
-        return finalMail;
     }
 }

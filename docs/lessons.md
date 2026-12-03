@@ -1,0 +1,15 @@
+# Lessons
+
+Hard-won, one line each. Add to this when something cost you time.
+
+- Auto-following redirects is the #1 bug source: `getSetCookie()` returns only the final hop's cookies, and sites hand out a fresh random session there.
+- Bun `fetch` over `PROXY` can 407; if every response is an HTML error page, retry with `PROXY=` before blaming the provider. `bun health` checks this up front.
+- Don't `encodeURIComponent` the `@` when a site's path/query rejects it silently.
+- Some sites need browser-ish headers (`origin`, `referer`, Chrome `user-agent`) or return 403 / `browser_required`.
+- Not every domain a site lists delivers mail; test another domain before blaming the provider.
+- Don't run many providers in parallel through the proxy; keep `bun health --concurrency` low.
+- Loose `<option value="...">` regexes catch language pickers (`en`, `vi`, ...) as domains — tighten them.
+- Class names must match the filename: the API reports the provider as the class name, so a copy-pasted class mislabels it.
+- Sites get rewritten: when a provider's endpoints 404 or return junk, re-read the site's current JS (`app.js`, `config.js`) — the new API is usually right there.
+- Sites sharing one backend (cloudflare_temp_email, mail.tm-style `/accounts` + `/token`, laravel, Livewire) can reuse a template.
+- Find endpoints from the site's own JS bundle/API docs (`/api/domains`, `/hidden/mailbox`); for obfuscated or SPA sites, click through in a browser and read the network requests.

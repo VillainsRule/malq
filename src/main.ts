@@ -48,10 +48,12 @@ await Promise.all(Array.from(providers).map(async ([name, Provider]) => {
     try {
         const p = new Provider();
         const d = await p.getDomains();
-        Domains.set(p.constructor.name, d);
+        if (!d.length) throw new Error('no domains returned');
+        Domains.set(name, d);
     } catch (e) {
         console.error(`[malq] domain fetching for "${name}" encountered an error`, e);
         console.error(`[malq] the provider will not be used this launch`);
+        providers.delete(name);
     } finally {
         checkedProviders.push(name);
     }
@@ -121,30 +123,27 @@ app.get('/api/v1/session', async ({ query, server, request }) => {
         }
     }
 
-    let provider: ProviderImpl;
+    let providerKey: string;
+    let domain: string | undefined;
 
     if (query.provider && envIsTrue(process.env.ENABLE_PROVIDER_PARAM)) {
-        const specifiedProvider = providers.get(query.provider);
-        if (!specifiedProvider) return new Response(JSON.stringify({ error: 'invalid provider specified' }), { status: 400 });
-
-        provider = new specifiedProvider();
+        if (!providers.has(query.provider)) return new Response(JSON.stringify({ error: 'invalid provider specified' }), { status: 400 });
+        providerKey = query.provider;
     } else if (query.domain && envIsTrue(process.env.ENABLE_DOMAIN_PARAM)) {
         const providerOfDomain = Domains.findProvider(query.domain);
-        if (!providerOfDomain) return new Response(JSON.stringify({ error: 'malq does not stock this domain' }), { status: 400 });
-
-        const providerClass = providers.get(providerOfDomain);
-        if (!providerClass) return new Response(JSON.stringify({ error: 'provider for specified domain not found' }), { status: 500 });
-
-        provider = new providerClass();
+        if (!providerOfDomain || !providers.has(providerOfDomain)) return new Response(JSON.stringify({ error: 'malq does not stock this domain' }), { status: 400 });
+        providerKey = providerOfDomain;
+        domain = query.domain;
     } else {
-        const randomProvider = Array.from(providers.values())[Math.floor(Math.random() * providers.size)];
-        provider = new randomProvider();
+        const keys = Array.from(providers.keys());
+        providerKey = keys[Math.floor(Math.random() * keys.length)];
     }
 
+    const provider: ProviderImpl = new (providers.get(providerKey)!)();
     const providerName = provider.constructor.name.replaceAll('$', '.');
 
     try {
-        const randomDomain = Domains.getRandom(provider.constructor.name);
+        const randomDomain = domain ?? Domains.getRandom(providerKey);
         const address = `${getRandomName()}@${randomDomain}`;
         const token = crypto.randomUUID();
 
