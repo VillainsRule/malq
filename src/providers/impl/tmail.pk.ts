@@ -15,7 +15,7 @@ export default class tmail$pk implements ProviderImpl {
     }
 
     async createInbox(address: string): Promise<void> {
-        const password = crypto.randomUUID();
+        const password = `Aa1!${crypto.randomUUID()}`;
 
         const createReq = await fish('https://www.tmail.pk/api/guest/create', {
             method: 'POST',

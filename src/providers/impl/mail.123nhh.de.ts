@@ -27,7 +27,7 @@ export default class mail$123nhh$de implements ProviderImpl {
         const req = await fish('https://mail.123nhh.de/api/domains', { headers: { Authorization: `Bearer ${key}` } });
         const res = await req.json() as { domains: { domain: string, status: string, supports_single: boolean }[] };
 
-        return res.domains.filter(d => d.status === 'active' && d.supports_single).map(d => d.domain);
+        return res.domains.filter(d => d.status === 'active' && d.supports_single && !d.domain.includes('*')).map(d => d.domain);
     }
 
     async createInbox(address: string): Promise<void> {

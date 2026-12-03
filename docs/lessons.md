@@ -13,3 +13,4 @@ Hard-won, one line each. Add to this when something cost you time.
 - Sites get rewritten: when a provider's endpoints 404 or return junk, re-read the site's current JS (`app.js`, `config.js`) — the new API is usually right there.
 - Sites sharing one backend (cloudflare_temp_email, mail.tm-style `/accounts` + `/token`, laravel, Livewire) can reuse a template.
 - Find endpoints from the site's own JS bundle/API docs (`/api/domains`, `/hidden/mailbox`); for obfuscated or SPA sites, click through in a browser and read the network requests.
+- Moving a template provider into `removed/` means fixing its `_constructor` (and `Provider`) import paths.

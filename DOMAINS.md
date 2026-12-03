@@ -77,7 +77,6 @@ Y priyo.email
 Y mail.paicha.cloud
 Y tempmail.io.vn
 Y txen.de
-Y z4mails.com
 Y cs.email
 Y nguyendoll.com
 Y altaddress.org
@@ -86,10 +85,8 @@ Y temp-mail.asia
 Y fmail.men
 Y cheapluxurymail.xyz
 Y mailmomy.com
-Y tempmailc.com
 Y getnada.net
 Y tempmailmmo.com
-Y emailqu.com
 Y tempmails24.com
 Y citayam.com
 Y tmail.ma
@@ -98,29 +95,24 @@ Y disposemail.xyz
 Y anonymmail.net
 Y aaa53nhanmaizzzz.com
 Y gomax2025.com
-Y grabmail.io
 Y inboxburn.com
 Y trytempmail.top
 Y edumailfree.com
 Y mailregcl.com
 Y mailforspams.com
-Y orifymail.com
 Y tempmailapi.io.vn
-Y ezmail.pro
 Y neighbours.sh
 Y emailkilat.com
 Y waroengmail.com
 Y aksesemail.my.id
 Y m7mail.cc
 Y tmail.pk
-Y birdtemp.com
 Y getmail.tech
 Y jestco.id
 Y mailnow.site
 Y tempy.email
 Y boomlify.com
 Y tempmail.cloud
-Y saga.my.id
 Y nospam.today
 Y tempmailed.com
 Y purplemail.neweymail.com
@@ -129,42 +121,23 @@ Y kvlarapps.cloud
 Y mailmedi.com
 Y mail.123nhh.de
 Y vfotp.com
-Y 1secemail.com
 Y emailgenerator.org
-Y afhamxmailz.com
-Y fastmulti.com
 Y guerrillamail.com
 Y mohmal.com
-Y mailvn.xyz
 Y mockemail.com
 Y sacistudio.xyz
 Y mailkuh.my.id
-Y 365hmail.com
-Y emailct.com
 Y lilzyy.com
-Y mailegzz.com
 Y temp-mail-free.com
-Y temp-mail.lol
-Y tempmail.gg
-Y tempmailhub.net
-Y temporaries.email
-Y throwinbox.com
-Y tempmail.id.vn
-Y anarchygmail.com
 Y freemail.club
-Y ilovevietnam.cyou
 Y rzmail.my.id
 Y zuckmails.com
 Y mail123.click
-Y reusable.email
 Y akses.email
 Y tempmail.ocilotx.com
 Y draxon.one
 Y sengare.art
 Y osakan.tokyo
-Y iwanta.email
-Y tmail.fomayan.org
-Y email-temporaire.fr
 
 N 0mail.pro [NXDOMAIN]
 N 0mail.app [1 domain]
@@ -231,6 +204,7 @@ N 15qm.com [IP]
 N 15-minute-email.com [weird] (doesn't even actually work with a backend)
 N 15-minute-mail.com [1 domain]
 N 189.email [1 domain]
+N 1secemail.com [4 domains] (laravel)
 
 N 24hour.email [1 domain]
 N 22.do [gmail]
@@ -244,6 +218,7 @@ N 2fa.vn [redirect] (tmailor.com)
 
 N 33mail.com [signup]
 N 30minemail.com [1 domain]
+N 365hmail.com [5 domains]
 
 N 4memail.com [broken] (emailshopusa.com)
 N 48h.email [NXDOMAIN]
@@ -302,6 +277,8 @@ N avc5.icu [NXDOMAIN]
 N annnekkk.com [NXDOMAIN]
 N anonymousrecipient.com [1 domain]
 N apmw.net [NXDOMAIN]
+N afhamxmailz.com [recaptcha]
+N anarchygmail.com [timeout]
 
 N byom.de [1 domain]
 N burnermailbox.com [1 domain] (lwMessage)
@@ -350,6 +327,7 @@ N breakthur.com [parked]
 N burnserver.com [NXDOMAIN]
 N best-tempmail.com [broken] (all domains bounce, mx mymailserver.site)
 N burnermail.pro [3 domains]
+N birdtemp.com [timeout]
 
 N chat-tempmail.com [signup]
 N crazymailing.com [4 domains]
@@ -547,6 +525,10 @@ N externalemail.com [NXDOMAIN]
 N ezonemail.com [NXDOMAIN]
 N exolinker.com [redirect] (fmail.men)
 N email-fake.com [UAM]
+N ezmail.pro [turnstile]
+N emailqu.com [0 domains]
+N emailct.com [5 domains] (lwMessage)
+N email-temporaire.fr [5 domains] (lwMessage)
 
 N fake.legal [4 domains]
 N fakemail.net [1 domain]
@@ -598,6 +580,7 @@ N filzmail.com [parked]
 N fr.nf [ntm]
 N freeml.net [serverr]
 N faivelo.com [signup]
+N fastmulti.com [5 domains]
 
 N gmailcity.com [slop]
 N getnada.cc [mirror] (getnada.net)
@@ -644,6 +627,7 @@ N gridhost.com [ntm]
 N guzel.net.tr [ntm]
 N getmx.com [signup]
 N gocloudio.com [ntm]
+N grabmail.io [3 domains]
 
 N harakirimail.com [1 domain]
 N haribu.net [1 domain]
@@ -703,6 +687,8 @@ N iwhisky.cz [slop]
 N inbox.kakashi.my.id [serverr]
 N inbox.seyha.studio [signup]
 N inboxdome.com [1 domain]
+N ilovevietnam.cyou [5 domains]
+N iwanta.email [turnstile]
 
 N jonasleo.top [broken] (inrmail.info) (same temp-mailo.org)
 N jjk.app [WAF]
@@ -981,6 +967,8 @@ N mail.zhiyufangzhou.cn [signup]
 N mail4u.sbs [timeout]
 N mailpawforfun.my.id [3 domains]
 N mgs-mail.my.id [2 domains]
+N mailvn.xyz [5 domains]
+N mailegzz.com [serverr] (account suspended)
 
 N notletters.com [signup]
 N noopmail.org [nosel]
@@ -1040,6 +1028,7 @@ N outsideserver.com [NXDOMAIN]
 N oxcs.net [ntm]
 N onehour.email [timeout]
 N oast.fun [ntm]
+N orifymail.com [5 domains]
 
 N premiumisme.info [2 domains] (lwUpdate)
 N proxiedmail.com [alias]
@@ -1111,6 +1100,7 @@ N recoverhost.com [NXDOMAIN]
 N regery.net [NXDOMAIN]
 N rejecthost.com [NXDOMAIN]
 N rapidinbox.app [2 domains]
+N reusable.email [1 domain]
 
 N segamail.com [1 domain]
 N spamok.com [1 domain]
@@ -1206,6 +1196,7 @@ N stememail.com [NXDOMAIN]
 N syncmail.host [signup]
 N supplyapk.com [1 domain]
 N syns4033mail.dev [3 domains]
+N saga.my.id [NXDOMAIN]
 
 N temp2mail.top [timeout]
 N tmail.delivery [signup]
@@ -1747,6 +1738,14 @@ N tempmailcode.com [1 domain]
 N tempmaill.tech [serverr]
 N tempmailsuko.shop [weird] (renderslop)
 N tmail.wibucrypto.pro [NXDOMAIN]
+N temp-mail.lol [5 domains]
+N tempmail.gg [3 domains] (lwUpdate)
+N tempmailhub.net [5 domains]
+N temporaries.email [5 domains]
+N throwinbox.com [5 domains]
+N tempmail.id.vn [4 domains]
+N tempmailc.com [3 domains]
+N tmail.fomayan.org [NXDOMAIN]
 
 N unlimitmail.com [signup]
 N unstablemail.com [NXDOMAIN]
@@ -1874,3 +1873,4 @@ N zaxgmail.com [signup]
 N zurastore.my.id [1 domain]
 N zeroinbox.biz.id [NXDOMAIN]
 N zick-mail.casa [signup]
+N z4mails.com [5 domains] (lwUpdate)

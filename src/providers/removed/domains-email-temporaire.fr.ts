@@ -1,6 +1,6 @@
-import lwMessageCommons from './_constructor';
+import lwMessageCommons from '../impl/lwMessage/_constructor';
 
-import type { Mail } from '../../Provider';
+import type { Mail } from '../Provider';
 
 export default class email$temporaire$fr extends lwMessageCommons {
     domainsPath = '/';

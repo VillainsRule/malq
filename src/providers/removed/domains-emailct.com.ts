@@ -1,4 +1,4 @@
-import lwMessageCommons from './_constructor';
+import lwMessageCommons from '../impl/lwMessage/_constructor';
 
 import { fish } from '@/util/util';
 

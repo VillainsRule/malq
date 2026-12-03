@@ -6,7 +6,7 @@ import { fish, toEST } from '@/util/util';
 
 import type { Mail, ProviderImpl } from '../Provider';
 
-export default class temp_mail$asia implements ProviderImpl {
+export default class temp$mail$asia implements ProviderImpl {
     livewire: LWUpdate = new LWUpdate('temp-mail.asia');
 
     async getDomains(): Promise<string[]> {

@@ -13,7 +13,7 @@ export default class tinyhost$shop implements ProviderImpl {
             collectedDomains.push(...res.domains);
         }));
 
-        return collectedDomains;
+        return [...new Set(collectedDomains.map(d => d.replace(/\.$/, '')))];
     }
 
     async createInbox(_address: string): Promise<void> {

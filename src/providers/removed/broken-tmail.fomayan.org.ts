@@ -1,4 +1,4 @@
-import lwMessageCommons from './_constructor';
+import lwMessageCommons from '../impl/lwMessage/_constructor';
 
 export default class tmail$fomayan$org extends lwMessageCommons {
     domainsPath = '/mailbox';
