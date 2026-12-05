@@ -38,7 +38,23 @@ const decode = (buf: Buffer, encoding: string) => {
     return buf;
 };
 
-export const chromeVersion = await (await fetch('https://files.villainsrule.xyz/chromeVersion.txt')).text();
+const req = await fetch('https://versionhistory.googleapis.com/v1/chrome/platforms/mac_arm64/channels/stable/versions/all/releases');
+const res = await req.json() as {
+    releases: {
+        version: string;
+        pinnable: boolean;
+        fraction: number;
+        serving: {
+            startTime: string;
+            endTime?: string;
+        }
+    }[]
+};
+
+const applicableReleases = res.releases.filter(e => !e.pinnable && new Date(e.serving.startTime) <= new Date() && (!e.serving.endTime || new Date(e.serving.endTime) >= new Date()));
+const highestFraction = Math.max(...applicableReleases.map(e => e.fraction));
+const latestFullVersion = applicableReleases.find(e => e.fraction === highestFraction)?.version ?? '157';
+export const chromeVersion = latestFullVersion.split('.')[0];
 
 const wafFetch = (inputUrl: string, options: WafFetchOptions = {}): Promise<WafFetchResponse> =>
     new Promise(async (resolve, reject) => {
