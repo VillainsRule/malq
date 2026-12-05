@@ -32,3 +32,4 @@ site behind the `ProviderImpl` interface (`src/providers/Provider.ts`): `getDoma
 - Always update DOMAINS.md when adding or removing a provider. New entries go at the end of their blank-line-separated block. Never edit its `write reference:` section.
 - Learned something non-obvious? Add one line to [docs/lessons.md](docs/lessons.md), or fix the
   relevant doc. Keep docs short and true to the code.
+- You may never add yourself as a co-author on any commit; I am the only author of the repository.
