@@ -4,6 +4,17 @@ import { fish, toEST } from '@/util/util';
 
 import type { Mail, ProviderImpl } from '../Provider';
 
+/*
+// ==UserScript==
+// @name        malq - ezmail.pro
+// @match       *://ezmail.pro/*
+// @run-at      document-start
+// @grant       none
+// ==/UserScript==
+
+let $=eval;eval=($$)=>$&&($($$),$=0);
+*/
+
 const evpKDF = (password: string, salt: Buffer): { key: Buffer; iv: Buffer } => {
     const passBytes = Buffer.from(password, 'utf8');
     let derived = Buffer.alloc(0);

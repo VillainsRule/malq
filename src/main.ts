@@ -84,7 +84,7 @@ const sessions = new Map<string, ProviderImpl>();
 const indexPath = path.join(import.meta.dirname, 'app', 'index.html');
 const indexContent = fs.readFileSync(indexPath, 'utf-8');
 const templatedIndex = indexContent.replace('{NUM_PROVIDERS}', providers.size.toString());
-const servedIndex = Bun.env.DEMO_ENABLED ? templatedIndex : templatedIndex.replace(/<demo>[\s\S]*?<\/demo>/g, '');
+const servedIndex = process.env.DEMO_ENABLED ? templatedIndex : templatedIndex.replace(/<demo>[\s\S]*?<\/demo>/g, '');
 
 app.get('/', () => new Response(servedIndex.replace('{DATE}', Date.now().toString()), { headers: { 'Content-Type': 'text/html' } }));
 app.get('/robots.txt', () => new Response(fs.createReadStream(path.join(import.meta.dirname, 'app', 'robots.txt')), { headers: { 'Content-Type': 'text/plain' } }));
@@ -99,10 +99,10 @@ fs.readdirSync(iconPath).forEach((iconFile) => {
         app.get(`/icons/${iconFile}`, () => new Response(fs.createReadStream(path.join(iconPath, iconFile)), { headers: { 'Content-Type': 'image/png' } }));
 });
 
-const demoBypasses = Bun.env.DEMO_BYPASS_TOKENS?.split(',').map(k => k.trim()).filter(Boolean) || [];
+const demoBypasses = process.env.DEMO_BYPASS_TOKENS?.split(',').map(k => k.trim()).filter(Boolean) || [];
 
 app.get('/api/v1/session', async ({ query, server, request }) => {
-    if (Bun.env.DEMO_ENABLED) {
+    if (process.env.DEMO_ENABLED) {
         const token = query.token;
         if (!token) return new Response(JSON.stringify({ error: 'missing demo token; see /demo' }), { status: 401 });
 
@@ -170,7 +170,7 @@ app.get('/api/v1/inbox/:address', async ({ params }) => {
     return { address: params.address, mail };
 });
 
-if (Bun.env.DEMO_ENABLED) app.use(demoApp);
+if (process.env.DEMO_ENABLED) app.use(demoApp);
 
 app.listen(4400, () => {
     console.log('[malq] on http://localhost:4400');

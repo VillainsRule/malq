@@ -2,6 +2,17 @@ import { fish } from '@/util/util';
 
 import type { Mail, ProviderImpl } from '../Provider';
 
+/*
+// ==UserScript==
+// @name        malq - draxon.one
+// @match       *://draxon.one/*
+// @run-at      document-start
+// @grant       none
+// ==/UserScript==
+
+performance.now = () => 0
+*/
+
 export default class draxon$one implements ProviderImpl {
     bodies: Record<string, string> = {};
 

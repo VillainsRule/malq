@@ -8,8 +8,8 @@ const SESSION_EXPIRY = 30 * 60 * 1000; // 30 minutes
 const demoPath = path.join(import.meta.dirname, 'app', 'demo.html');
 const demoContent = fs.readFileSync(demoPath, 'utf-8');
 const templatedDemo = demoContent
-    .replace('{DEMO_POW_DIFFICULTY}', Bun.env.DEMO_POW_DIFFICULTY || '5')
-    .replace('{DEMO_SESSION_USES}', Bun.env.DEMO_SESSION_USES || '10')
+    .replace('{DEMO_POW_DIFFICULTY}', process.env.DEMO_POW_DIFFICULTY || '5')
+    .replace('{DEMO_SESSION_USES}', process.env.DEMO_SESSION_USES || '10')
 
 const challenges = new Map<string, { ip: bigint; target: string; expires: number }>();
 const tokens = new Map<string, { ip: bigint; remaining: number; expires: number }>();
@@ -23,12 +23,12 @@ setInterval(() => {
 const app = new Elysia()
     .derive(({ request, server }) => ({ clientIP: Bun.hash.xxHash3(server!.requestIP(request)?.address || '') }))
 
-    .get('/demo', () => Bun.env.DEMO_ENABLED ?
+    .get('/demo', () => process.env.DEMO_ENABLED ?
         new Response(templatedDemo, { headers: { 'content-type': 'text/html' } }) :
         Response.redirect('/', { status: 302 }))
 
     .get('/api/v1/demo/challenge', ({ clientIP }) => {
-        const difficulty = parseInt(Bun.env.DEMO_POW_DIFFICULTY || '6', 10);
+        const difficulty = parseInt(process.env.DEMO_POW_DIFFICULTY || '6', 10);
         const challenge = crypto.randomUUID();
         const target = '0'.repeat(difficulty);
 
@@ -60,7 +60,7 @@ const app = new Elysia()
 
         challenges.delete(challenge);
 
-        const sessionsPerSolve = parseInt(Bun.env.DEMO_SESSION_USES || '10', 10);
+        const sessionsPerSolve = parseInt(process.env.DEMO_SESSION_USES || '10', 10);
         const token = crypto.randomUUID();
 
         tokens.set(token, {

@@ -28,13 +28,13 @@ const CONCURRENCY = Number(flags.concurrency ?? 4);
 const MAIL_WAIT = Number(flags.wait ?? 60) * 1000;
 const OUT = flags.out ?? 'health.json';
 
-if (!Bun.env.RESEND_API_KEY || !Bun.env.RESEND_SENDER_EMAIL) {
+if (!process.env.RESEND_API_KEY || !process.env.RESEND_SENDER_EMAIL) {
     console.error('RESEND_API_KEY and RESEND_SENDER_EMAIL must be set in .env');
     process.exit(1);
 }
 
-if (Bun.env.PROXY) {
-    const probe = await fetch('https://www.cloudflare.com/cdn-cgi/trace', { proxy: Bun.env.PROXY, signal: AbortSignal.timeout(10_000) })
+if (process.env.PROXY) {
+    const probe = await fetch('https://www.cloudflare.com/cdn-cgi/trace', { proxy: process.env.PROXY, signal: AbortSignal.timeout(10_000) })
         .then(r => r.ok ? '' : `status ${r.status}`)
         .catch(e => String(e?.message ?? e));
     if (probe) {
@@ -66,8 +66,8 @@ const send = (to: string, subject: string, html: string) => {
     const result = sendChain.then(async () => {
         const res = await fetch('https://api.resend.com/emails', {
             method: 'POST',
-            headers: { 'Authorization': `Bearer ${Bun.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-            body: JSON.stringify({ from: Bun.env.RESEND_SENDER_EMAIL, to: [to], subject, html })
+            headers: { 'Authorization': `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ from: process.env.RESEND_SENDER_EMAIL, to: [to], subject, html })
         });
         const json = await res.json() as { id?: string, message?: string };
         if (!json.id) throw new Error(`resend rejected: ${json.message ?? res.status}`);
@@ -76,7 +76,7 @@ const send = (to: string, subject: string, html: string) => {
     return result;
 };
 
-const senderDomain = Bun.env.RESEND_SENDER_EMAIL.split('@')[1].replace('>', '');
+const senderDomain = process.env.RESEND_SENDER_EMAIL.split('@')[1].replace('>', '');
 
 const check = async (file: string, exclude: string[] = []): Promise<Result> => {
     const start = Date.now();

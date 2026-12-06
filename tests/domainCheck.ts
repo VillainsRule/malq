@@ -123,7 +123,7 @@ for (const domain of domains.split('\n').filter(line => line.startsWith('N '))) 
             ) console.error(`domain ${domainPart} had an unexpected error:`, err.name ?? err)
         });
 
-    if (domain.includes('UAM')) fetch('http://' + domainPart, { method: 'GET', signal: AbortSignal.timeout(5000), proxy: Bun.env.PROXY })
+    if (domain.includes('UAM')) fetch('http://' + domainPart, { method: 'GET', signal: AbortSignal.timeout(5000), proxy: process.env.PROXY })
         .then(res => res.text())
         .then((text) => {
             if (!text.includes('Just a moment') && !text.includes('Performing security verification') && !text.includes('Checking your browser...'))
@@ -131,28 +131,28 @@ for (const domain of domains.split('\n').filter(line => line.startsWith('N '))) 
         })
         .catch((err) => console.error(`domain ${domainPart} had an unexpected error:`, err.name ?? err));
 
-    if (domain.includes('WAF')) fetch('http://' + domainPart, { method: 'GET', signal: AbortSignal.timeout(5000), proxy: Bun.env.PROXY })
+    if (domain.includes('WAF')) fetch('http://' + domainPart, { method: 'GET', signal: AbortSignal.timeout(5000), proxy: process.env.PROXY })
         .then(res => res.text())
         .then((text) => {
             if (!text.includes('Attention Required!')) console.error(`domain ${domainPart} does not appear to be behind a WAF as expected!`);
         })
         .catch((err) => console.error(`domain ${domainPart} had an unexpected error:`, err.name ?? err));
 
-    if (domain.includes('jschallenge')) fetch('http://' + domainPart, { method: 'GET', signal: AbortSignal.timeout(5000), proxy: Bun.env.PROXY })
+    if (domain.includes('jschallenge')) fetch('http://' + domainPart, { method: 'GET', signal: AbortSignal.timeout(5000), proxy: process.env.PROXY })
         .then(res => res.text())
         .then((text) => {
             if (!text.includes('/jschallenge')) console.error(`domain ${domainPart} does not appear to be behind a js challenge as expected!`);
         })
         .catch((err) => console.error(`domain ${domainPart} had an unexpected error:`, err.name ?? err));
 
-    if (domain.includes('recapwaf')) fetch('http://' + domainPart, { method: 'GET', signal: AbortSignal.timeout(5000), proxy: Bun.env.PROXY })
+    if (domain.includes('recapwaf')) fetch('http://' + domainPart, { method: 'GET', signal: AbortSignal.timeout(5000), proxy: process.env.PROXY })
         .then(res => res.text())
         .then((text) => {
             if (!text.includes('recaptchadiv')) console.error(`domain ${domainPart} does not appear to be behind a recaptcha WAF as expected!`);
         })
         .catch((err) => console.error(`domain ${domainPart} had an unexpected error:`, err.name ?? err));
 
-    if (domain.includes('infinitywaf')) fetch('http://' + domainPart, { method: 'GET', signal: AbortSignal.timeout(5000), proxy: Bun.env.PROXY })
+    if (domain.includes('infinitywaf')) fetch('http://' + domainPart, { method: 'GET', signal: AbortSignal.timeout(5000), proxy: process.env.PROXY })
         .then(res => res.text())
         .then((text) => {
             if (!text.includes('<title>One moment, please...</title>')) console.error(`domain ${domainPart} does not appear to be behind an infinity WAF as expected!`);
