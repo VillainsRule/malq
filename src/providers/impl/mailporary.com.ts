@@ -1,39 +1,49 @@
 import { fish } from '@/util/util';
 
+import CookieJar from '@/util/CookieJar';
+
 import type { Mail, ProviderImpl } from '../Provider';
+
+const userAgent = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36';
 
 export default class mailporary$com implements ProviderImpl {
     bodies: Record<string, string> = {};
 
-    $token = '';
+    $jar = new CookieJar();
 
-    $getHeaders() {
-        const t = new Uint8Array(16);
-        crypto.getRandomValues(t);
-        const requestID = Array.from(t, r => r.toString(16).padStart(2, '0')).join('');
-        const requestTime = Math.floor(Date.now() / 1e3)
-        return { 'x-request-id': requestID, 'x-timestamp': requestTime.toString() };
+    async $session(): Promise<void> {
+        const req = await fish('https://mailporary.com/', {
+            redirect: 'manual',
+            headers: { 'user-agent': userAgent, 'accept': 'text/html', 'sec-fetch-site': 'none', 'sec-fetch-mode': 'navigate', 'sec-fetch-dest': 'document' }
+        });
+
+        this.$jar.addSetCookie(req.headers.getSetCookie());
+    }
+
+    async $api(path: string): Promise<Response> {
+        const req = await fish(`https://mailporary.com/api/mail/${path}`, {
+            headers: { 'user-agent': userAgent, 'cookie': this.$jar.getCookie(), 'x-requested-with': 'mailporary', 'sec-fetch-site': 'same-origin', 'sec-fetch-mode': 'cors', 'sec-fetch-dest': 'empty' }
+        });
+
+        this.$jar.addSetCookie(req.headers.getSetCookie());
+        return req;
     }
 
     async getDomains(): Promise<string[]> {
-        const req = await fish('https://mailporary.com');
-        const res = await req.text();
+        await this.$session();
 
-        return res.match(/emailDomains:"\[(.*?)\]"/)?.[1].split(',').map((e) => e.replace(/\\"/g, '').trim()) || [];
+        const req = await this.$api('domains');
+        const res = await req.json() as { domain: string }[];
+
+        return res.map((e) => e.domain);
     }
 
-    async createInbox(address: string): Promise<void> {
-        const req = await fish('https://mailporary.com');
-        const res = await req.text();
-
-        const token = res.match(/"(eyJ[^"]+)"/)?.[1];
-        this.$token = token || '';
+    async createInbox(_address: string): Promise<void> {
+        await this.$session();
     }
 
     async getMail(address: string): Promise<Mail[]> {
-        const req = await fish(`https://web.mailporary.com/api/v1/mailbox/${encodeURIComponent(address)}`, {
-            headers: { Authorization: `Bearer ${this.$token}`, ...this.$getHeaders() }
-        });
+        const req = await this.$api(`messages?email=${encodeURIComponent(address)}`);
 
         const res = await req.json() as {
             mailbox: string,
@@ -53,9 +63,7 @@ export default class mailporary$com implements ProviderImpl {
         }));
 
         const finalMail: Mail[] = await Promise.all(returnableMail.map(async (e) => {
-            if (!e.body && e.id) await fish(`https://web.mailporary.com/api/v1/mailbox/${encodeURIComponent(address)}/${e.id}`, {
-                headers: { Authorization: `Bearer ${this.$token}`, ...this.$getHeaders() }
-            }).then(async (bodyReq) => {
+            if (!e.body && e.id) await this.$api(`message?email=${encodeURIComponent(address)}&id=${e.id}`).then(async (bodyReq) => {
                 const bodyRes = await bodyReq.json() as { body: { text: string | null, html: string } };
                 e.body = bodyRes.body.text || bodyRes.body.html;
                 this.bodies[e.id!] = e.body;

@@ -14,3 +14,7 @@ Hard-won, one line each. Add to this when something cost you time.
 - Sites sharing one backend (cloudflare_temp_email, mail.tm-style `/accounts` + `/token`, laravel, Livewire) can reuse a template.
 - Find endpoints from the site's own JS bundle/API docs (`/api/domains`, `/hidden/mailbox`); for obfuscated or SPA sites, click through in a browser and read the network requests.
 - Moving a template provider into `removed/` means fixing its `_constructor` (and `Provider`) import paths.
+- When only some listed domains deliver, compare their MX records; filtering on the site's own mail host is exact and survives domain changes.
+- An API that 403s outside the browser may want a session cookie only issued to navigation requests (`sec-fetch-mode: navigate`).
+- mohmal.com masks digits in subjects server-side (bodies are intact), so its `subject mismatch` warning is expected.
+- A site can stop showing mail on every domain for a while and recover; re-probe later in the run before removing.

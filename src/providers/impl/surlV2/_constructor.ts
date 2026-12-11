@@ -8,6 +8,8 @@ import type { Mail, ProviderImpl } from '../../Provider';
 export default class surlV2Commons implements ProviderImpl {
     host = '';
 
+    contextCookie = 'inbox_ctx';
+
     bodies: Record<string, string> = {};
 
     jar = new CookieJar();
@@ -15,9 +17,15 @@ export default class surlV2Commons implements ProviderImpl {
     async $context(path: string): Promise<CookieJar> {
         const jar = new CookieJar();
 
-        const req = await fish(`https://${this.host}/${path}`, { redirect: 'manual' });
+        const req = await fish(`https://${this.host}/${path}`, {
+            redirect: 'manual',
+            headers: {
+                'referer': `https://${this.host}/`,
+                'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36'
+            }
+        });
         jar.addSetCookie(req.headers.getSetCookie());
-        jar.addSetCookie([`inbox_ctx=${encodeURIComponent(path)}`]);
+        jar.addSetCookie([`${this.contextCookie}=${encodeURIComponent(path)}`]);
 
         return jar;
     }

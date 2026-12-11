@@ -105,7 +105,6 @@ Y neighbours.sh
 Y emailkilat.com
 Y waroengmail.com
 Y aksesemail.my.id
-Y m7mail.cc
 Y tmail.pk
 Y getmail.tech
 Y jestco.id
@@ -969,6 +968,7 @@ N mailpawforfun.my.id [3 domains]
 N mgs-mail.my.id [2 domains]
 N mailvn.xyz [5 domains]
 N mailegzz.com [serverr] (account suspended)
+N m7mail.cc [NXDOMAIN] (no A record)
 
 N notletters.com [signup]
 N noopmail.org [nosel]

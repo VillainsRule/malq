@@ -1,6 +1,6 @@
 // inconsistent dates - remove sometime?
 
-import { fish } from '@/util/util';
+import { fish, toEST } from '@/util/util';
 
 import type { Mail, ProviderImpl } from '../Provider';
 
@@ -36,7 +36,7 @@ export default class mailmomy$com implements ProviderImpl {
             to: email.recipient,
             subject: email.subject,
             body: email.bodyText || email.message,
-            date: new Date(email.receivedAt).getTime()
+            date: toEST(new Date(email.receivedAt).getTime(), 0)
         }));
 
         return returnableMail;

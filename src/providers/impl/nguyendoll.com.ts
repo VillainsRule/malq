@@ -1,3 +1,5 @@
+import dns from 'node:dns/promises';
+
 import { fish, toEST } from '@/util/util';
 
 import type { Mail, ProviderImpl } from '../Provider';
@@ -8,7 +10,13 @@ export default class nguyendoll$com implements ProviderImpl {
         const res = await req.text();
 
         const rawDomains = res.match(/"domain":"(.*?)"/g) || [];
-        return rawDomains.map(e => e.match(/"domain":"(.*?)"/)![1]);
+        const domains = rawDomains.map(e => e.match(/"domain":"(.*?)"/)![1]);
+
+        const usable = await Promise.all(domains.map((domain) => dns.resolveMx(domain)
+            .then((records) => records.some((r) => r.exchange === 'nguyendoll.com'))
+            .catch(() => false)));
+
+        return domains.filter((_, i) => usable[i]);
     }
 
     async createInbox(_address: string): Promise<void> {
