@@ -1,3 +1,5 @@
+import dns from 'node:dns/promises';
+
 import { fish } from '@/util/util';
 
 import type { Mail, ProviderImpl } from '../Provider';
@@ -10,8 +12,13 @@ export default class gomax2025$com implements ProviderImpl {
         const domainRes = await domainReq.text();
 
         const domainMatches = domainRes.match(/<option value="(.*?)"/g) || [];
-        const uniqueMatches = [...new Set(domainMatches)].filter(e => e.includes('.'));
-        return uniqueMatches.map((e) => e.match(/<option value="(.*?)"/)![1]);
+        const domains = [...new Set(domainMatches)].filter(e => e.includes('.')).map((e) => e.match(/<option value="(.*?)"/)![1]);
+
+        const usable = await Promise.all(domains.map((domain) => dns.resolveMx(domain)
+            .then((records) => records.some((r) => r.exchange === `mail.${domain}`))
+            .catch(() => false)));
+
+        return domains.filter((_, i) => usable[i]);
     }
 
     async createInbox(_address: string): Promise<void> {

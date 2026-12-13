@@ -18,3 +18,6 @@ Hard-won, one line each. Add to this when something cost you time.
 - An API that 403s outside the browser may want a session cookie only issued to navigation requests (`sec-fetch-mode: navigate`).
 - mohmal.com masks digits in subjects server-side (bodies are intact), so its `subject mismatch` warning is expected.
 - A site can stop showing mail on every domain for a while and recover; re-probe later in the run before removing.
+- Naive `YYYY-MM-DD HH:MM:SS` mail times are UTC: `new Date(s)` parses them as local time, so normalize with `replace(' ', 'T').replace(/Z?$/, 'Z')` (vfotp.com).
+- Some listed domains have no MX record and never deliver; filter `getDomains()` with `dns.resolveMx` against the mail host (gomax2025.com, tmail.thangdeptrai.net).
+- guerrillamail.com returns a plain-text "Could not load the settings" for some domains; only a subset of its domains work, so it fell under the 6-domain minimum.

@@ -36,7 +36,7 @@ export default class vfotp$com implements ProviderImpl {
             to: address,
             subject: email.subject,
             body: email.text || email.html,
-            date: new Date(email.time.replace(' ', 'T') + 'Z').getTime()
+            date: new Date(email.time.replace(' ', 'T').replace(/Z?$/, 'Z')).getTime()
         }));
     }
 }

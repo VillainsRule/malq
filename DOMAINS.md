@@ -121,7 +121,6 @@ Y mailmedi.com
 Y mail.123nhh.de
 Y vfotp.com
 Y emailgenerator.org
-Y guerrillamail.com
 Y mohmal.com
 Y mockemail.com
 Y sacistudio.xyz
@@ -627,6 +626,7 @@ N guzel.net.tr [ntm]
 N getmx.com [signup]
 N gocloudio.com [ntm]
 N grabmail.io [3 domains]
+N guerrillamail.com [5 domains] (6 of 11 domains: "Could not load the settings")
 
 N harakirimail.com [1 domain]
 N haribu.net [1 domain]
