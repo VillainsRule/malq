@@ -135,6 +135,7 @@ Y tempmail.ocilotx.com
 Y draxon.one
 Y osakan.tokyo
 Y disposemail.app
+Y sengare.art
 
 N 0mail.pro [NXDOMAIN]
 N 0mail.app [1 domain]
@@ -1197,7 +1198,6 @@ N syncmail.host [signup]
 N supplyapk.com [1 domain]
 N syns4033mail.dev [3 domains]
 N saga.my.id [NXDOMAIN]
-N sengare.art [signup] (API key required for automated access, paid)
 
 N temp2mail.top [timeout]
 N tmail.delivery [signup]

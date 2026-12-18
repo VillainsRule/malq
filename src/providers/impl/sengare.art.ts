@@ -5,6 +5,8 @@ import type { Mail, ProviderImpl } from '../Provider';
 export default class sengare$art implements ProviderImpl {
     bodies: Record<string, string> = {};
 
+    $token: string;
+
     async getDomains(): Promise<string[]> {
         const req = await fish('https://sengare.art/');
         const res = await req.text();
@@ -14,12 +16,18 @@ export default class sengare$art implements ProviderImpl {
     }
 
     async createInbox(_address: string): Promise<void> {
-        void 0;
+        const req = await fish('https://sengare.art/');
+        const res = await req.text();
+
+        const token = res.match(/__ST_WT = "([^"]+)"/)?.[1];
+        if (!token) throw new Error('web token not found');
+
+        this.$token = token;
     }
 
     async getMail(address: string): Promise<Mail[]> {
         const [box, domain] = address.split('@');
-        const req = await fish(`https://sengare.art/api/messages?box=${encodeURIComponent(box)}&domain=${encodeURIComponent(domain)}`);
+        const req = await fish(`https://sengare.art/api/messages?box=${encodeURIComponent(box)}&domain=${encodeURIComponent(domain)}`, { headers: { 'x-web-token': this.$token } });
         const res = await req.json() as {
             messages: {
                 id: string,
@@ -39,7 +47,7 @@ export default class sengare$art implements ProviderImpl {
         }));
 
         const finalMail: Mail[] = await Promise.all(returnableMail.map(async (e) => {
-            if (!e.body && e.id) await fish(`https://sengare.art/api/message?id=${encodeURIComponent(e.id)}`).then(async (bodyReq) => {
+            if (!e.body && e.id) await fish(`https://sengare.art/api/message?id=${encodeURIComponent(e.id)}`, { headers: { 'x-web-token': this.$token } }).then(async (bodyReq) => {
                 const bodyRes = await bodyReq.json() as { html: string, text: string };
                 e.body = bodyRes.html || bodyRes.text;
                 this.bodies[e.id!] = e.body;

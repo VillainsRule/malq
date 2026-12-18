@@ -22,3 +22,4 @@ Hard-won, one line each. Add to this when something cost you time.
 - Some listed domains have no MX record and never deliver; filter `getDomains()` with `dns.resolveMx` against the mail host (gomax2025.com, tmail.thangdeptrai.net).
 - guerrillamail.com returns a plain-text "Could not load the settings" for some domains; only a subset of its domains work, so it fell under the 6-domain minimum.
 - A site that moves to a new TLD with the same API is a rename, not a removal: `git mv` the file, rename the class, mark the old name `[redirect]` (disposemail.xyz → disposemail.app).
+- sengare.art's message API returns 402 without the `X-Web-Token` header; the token is inlined in the homepage as `__ST_WT`.
