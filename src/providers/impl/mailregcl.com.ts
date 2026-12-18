@@ -43,7 +43,7 @@ export default class mailregcl$com implements ProviderImpl {
             to: address,
             subject: email.subject,
             body: this.bodies[email.id] || '',
-            date: toEST(new Date(email.date).getTime(), 0)
+            date: toEST(new Date(email.date).getTime(), 7)
         }));
 
         const finalMail: Mail[] = await Promise.all(returnableMail.map(async (e) => {

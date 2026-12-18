@@ -91,7 +91,6 @@ Y tempmails24.com
 Y citayam.com
 Y tmail.ma
 Y beeinbox.com
-Y disposemail.xyz
 Y anonymmail.net
 Y aaa53nhanmaizzzz.com
 Y gomax2025.com
@@ -134,8 +133,8 @@ Y mail123.click
 Y akses.email
 Y tempmail.ocilotx.com
 Y draxon.one
-Y sengare.art
 Y osakan.tokyo
+Y disposemail.app
 
 N 0mail.pro [NXDOMAIN]
 N 0mail.app [1 domain]
@@ -446,6 +445,7 @@ N doai.email [3 domains]
 N driftz.net [slow]
 N duckzmail.com [broken]
 N destroy.network [turnstile]
+N disposemail.xyz [redirect] (disposemail.app)
 
 N emltmp.com [serverr]
 N easytrashmail.eu [serverr]
@@ -1197,6 +1197,7 @@ N syncmail.host [signup]
 N supplyapk.com [1 domain]
 N syns4033mail.dev [3 domains]
 N saga.my.id [NXDOMAIN]
+N sengare.art [signup] (API key required for automated access, paid)
 
 N temp2mail.top [timeout]
 N tmail.delivery [signup]

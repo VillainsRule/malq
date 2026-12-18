@@ -21,3 +21,4 @@ Hard-won, one line each. Add to this when something cost you time.
 - Naive `YYYY-MM-DD HH:MM:SS` mail times are UTC: `new Date(s)` parses them as local time, so normalize with `replace(' ', 'T').replace(/Z?$/, 'Z')` (vfotp.com).
 - Some listed domains have no MX record and never deliver; filter `getDomains()` with `dns.resolveMx` against the mail host (gomax2025.com, tmail.thangdeptrai.net).
 - guerrillamail.com returns a plain-text "Could not load the settings" for some domains; only a subset of its domains work, so it fell under the 6-domain minimum.
+- A site that moves to a new TLD with the same API is a rename, not a removal: `git mv` the file, rename the class, mark the old name `[redirect]` (disposemail.xyz → disposemail.app).
