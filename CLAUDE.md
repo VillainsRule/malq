@@ -28,6 +28,7 @@ site behind the `ProviderImpl` interface (`src/providers/Provider.ts`): `getDoma
 
 - If I ask you to add a provider, it works — work through the errors.
 - Sites CAN be scrapped. Discard reasons: ratelimits fetching mail, sessions tied to IP, any captcha you can't avoid (including PoW), fewer than 6 usable domains, site dead/parked/walled.
+- A paid API key is not a discard reason: use whatever the free web UI calls instead. `signup` is only for sites with no way to automate them without signing up or paying.
 - One provider at a time, start to finish.
 - Always update DOMAINS.md when adding or removing a provider. New entries go at the end of their blank-line-separated block. Never edit its `write reference:` section.
 - Learned something non-obvious? Add one line to [docs/lessons.md](docs/lessons.md), or fix the

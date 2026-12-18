@@ -6,7 +6,7 @@
    [domains-md.md](domains-md.md)):
    - at least **6** usable domains (not VIP/premium/paid, not IDN, not login-gated)
    - you can pick the domain and the username (otherwise `nosel`)
-   - no captcha/PoW/turnstile in the inbox flow, no signup, mail not tied to IP
+   - no captcha/PoW/turnstile in the inbox flow, no forced signup or payment (a paid API key is fine if the free web UI works without it), mail not tied to IP
    - mail can be polled every few seconds without ratelimits
 2. Check if it's a known template — see [templates.md](templates.md). If so, the provider is 3–8
    lines.

@@ -43,6 +43,13 @@ curl -s -c jar -b jar https://site.tld/api/... -H 'x-csrf-token: ...'
 | `getDomains` returns junk | Selector/regex matching other `<option>`s. Tighten it. |
 | Livewire site breaks | Component names or methods changed; re-read `wire:initial-data` / `$wire.` calls in the HTML. See [templates.md](templates.md). |
 
+## Paid API keys
+
+If the API starts demanding a paid key (e.g. `402 API_KEY_REQUIRED`), don't remove the provider.
+Use the calls the free web UI makes: read its inline JS and replay them, including any page token
+or cookie it sends (see `sengare.art.ts`). Remove with `signup` only if there is no way to automate
+the site without signing up or paying, i.e. the web UI needs it too.
+
 ## Dates
 
 `bun health` reports `date off by Xh`; `bun inbox` prints `mail date must be shifted by X`.

@@ -45,7 +45,8 @@ Do providers **one at a time**. After each fix, rerun `bun health <name>` until 
 - Fix: [fixing-a-provider.md](fixing-a-provider.md).
 - Remove: [removing-a-provider.md](removing-a-provider.md). Allowed without asking when the site
   hits a discard reason (dead domain, captcha/PoW you can't avoid, IP-bound sessions, mail-fetch
-  ratelimits, below 6 domains). A site that's merely flaky (one failed run) is not removed — rerun it
+  ratelimits, below 6 domains). A paid API key alone is not one: try
+  [the web UI's calls](fixing-a-provider.md#paid-api-keys) first. A site that's merely flaky (one failed run) is not removed — rerun it
   later in the session first.
 
 Time-box: if a fix isn't converging after a solid attempt and the cause isn't a discard reason, leave

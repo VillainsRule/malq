@@ -37,7 +37,7 @@ to do:
 - ntm: when the thing is just not tempmail
 - alias: the service forwards mail to your own email
 - mirror: domain is a mirror/wrapper of another temp mail provider
-- signup: requires signup to access
+- signup: no way to automate without signing up or paying
 - app: a mobile app
 - IP: mail is tied to IP addresses
 - tester: mail is used to test email addresses
