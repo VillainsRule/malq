@@ -24,3 +24,4 @@ Hard-won, one line each. Add to this when something cost you time.
 - A site that moves to a new TLD with the same API is a rename, not a removal: `git mv` the file, rename the class, mark the old name `[redirect]` (disposemail.xyz → disposemail.app).
 - sengare.art's message API returns 402 without the `X-Web-Token` header; the token is inlined in the homepage as `__ST_WT`.
 - akses.email now serves domains/random only via `/internal/*` and returns `api_key_required` to non-browser clients even with the `av` cookie; left in place as needs-a-human.
+- A bare mail domain may answer on `http://mail.<domain>`; a BananaCrumbs notice there means it belongs to tempmail.lol.

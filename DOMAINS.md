@@ -135,6 +135,7 @@ Y draxon.one
 Y osakan.tokyo
 Y disposemail.app
 Y sengare.art
+Y tm-mails.com
 
 N 0mail.pro [NXDOMAIN]
 N 0mail.app [1 domain]
@@ -276,6 +277,9 @@ N anonymousrecipient.com [1 domain]
 N apmw.net [NXDOMAIN]
 N afhamxmailz.com [recaptcha]
 N anarchygmail.com [timeout]
+N adultgalls.com [ntm]
+N arcadehearth.com [mirror] (tempmail.lol)
+N arrivalserver.com [NXDOMAIN]
 
 N byom.de [1 domain]
 N burnermailbox.com [1 domain] (lwMessage)
@@ -325,6 +329,8 @@ N burnserver.com [NXDOMAIN]
 N best-tempmail.com [broken] (all domains bounce, mx mymailserver.site)
 N burnermail.pro [3 domains]
 N birdtemp.com [timeout]
+N barconic.org [mirror] (tempmail.lol)
+N brimac.net [parked]
 
 N chat-tempmail.com [signup]
 N crazymailing.com [4 domains]
@@ -446,6 +452,7 @@ N driftz.net [slow]
 N duckzmail.com [broken]
 N destroy.network [turnstile]
 N disposemail.xyz [redirect] (disposemail.app)
+N directnic.com [ntm]
 
 N emltmp.com [serverr]
 N easytrashmail.eu [serverr]
@@ -527,6 +534,7 @@ N ezmail.pro [turnstile]
 N emailqu.com [0 domains]
 N emailct.com [5 domains] (lwMessage)
 N email-temporaire.fr [5 domains] (lwMessage)
+N eye-mail.net [blank]
 
 N fake.legal [4 domains]
 N fakemail.net [1 domain]
@@ -627,6 +635,7 @@ N getmx.com [signup]
 N gocloudio.com [ntm]
 N grabmail.io [3 domains]
 N guerrillamail.com [5 domains] (6 of 11 domains: "Could not load the settings")
+N gloatinggoat.com [parked]
 
 N harakirimail.com [1 domain]
 N haribu.net [1 domain]
@@ -701,6 +710,7 @@ N jamurhiratake.com [timeout]
 N jar3.cn [NXDOMAIN]
 N jar4.cn [NXDOMAIN]
 N jellyfish.systems [ntm]
+N jre6.cn [signup]
 
 N kingmadrid.space [NXDOMAIN]
 N keygmail.com [slop]
@@ -970,6 +980,8 @@ N mailvn.xyz [5 domains]
 N mailegzz.com [serverr] (account suspended)
 N m7mail.cc [NXDOMAIN] (no A record)
 N mailporary.com [4 domains]
+N mailprotect.be [ntm]
+N marchslurp.com [parked]
 
 N notletters.com [signup]
 N noopmail.org [nosel]
@@ -1067,6 +1079,7 @@ N psycho.email [UAM]
 N patacrew.com [timeout]
 N pntr.dev [ntm]
 N pickymail.me [4 domains]
+N patternemail.com [blank]
 
 N quickemail.xyz [nosel]
 N quick-inbox.com [NXDOMAIN]
@@ -1198,6 +1211,9 @@ N syncmail.host [signup]
 N supplyapk.com [1 domain]
 N syns4033mail.dev [3 domains]
 N saga.my.id [NXDOMAIN]
+N sablereels.com [mirror] (tempmail.lol)
+N securemail.pro [parked]
+N sgm.ovh [mirror] (priyo.email)
 
 N temp2mail.top [timeout]
 N tmail.delivery [signup]
@@ -1361,7 +1377,7 @@ N tempmailbank.com [NXDOMAIN]
 N t.me [signup]
 N tempmailsai.com [2 domains]
 N tempmailto.com [2 domains]
-N tempmail.lol [4 domains]
+N tempmail.lol [turnstile]
 N tempmail.ninja [USECAP]
 N temp-mail.org [mirror] (10minemail.com)
 N temp-email.io [3 domains]
@@ -1815,6 +1831,8 @@ N webmailious.top [ntm]
 N wn-power.com [ntm]
 N ws.ws [ntm]
 N wegwerfemail.de [redirect] (muellmail.com)
+N web.id [ntm]
+N weptan.com [mirror] (365hmail.com)
 
 N xeramail.com [turnstile]
 N xm.cd [signup]

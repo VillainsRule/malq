@@ -18,6 +18,9 @@ why. Scripts parse it, so keep the format exact.
 
 New lines always go at the **end** of their block.
 
+`(note)` is optional: leave it off unless it's genuinely needed. `[mirror]` and `[redirect]` still name
+their target.
+
 ## Codes
 
 Use only codes defined in the legend (or `[N domain(s)]` with N ≤ 5); `domainCleanup` warns on
