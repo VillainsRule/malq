@@ -80,7 +80,6 @@ Y txen.de
 Y cs.email
 Y nguyendoll.com
 Y altaddress.org
-Y mailporary.com
 Y temp-mail.asia
 Y fmail.men
 Y cheapluxurymail.xyz
@@ -970,6 +969,7 @@ N mgs-mail.my.id [2 domains]
 N mailvn.xyz [5 domains]
 N mailegzz.com [serverr] (account suspended)
 N m7mail.cc [NXDOMAIN] (no A record)
+N mailporary.com [4 domains]
 
 N notletters.com [signup]
 N noopmail.org [nosel]

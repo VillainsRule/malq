@@ -23,3 +23,4 @@ Hard-won, one line each. Add to this when something cost you time.
 - guerrillamail.com returns a plain-text "Could not load the settings" for some domains; only a subset of its domains work, so it fell under the 6-domain minimum.
 - A site that moves to a new TLD with the same API is a rename, not a removal: `git mv` the file, rename the class, mark the old name `[redirect]` (disposemail.xyz → disposemail.app).
 - sengare.art's message API returns 402 without the `X-Web-Token` header; the token is inlined in the homepage as `__ST_WT`.
+- akses.email now serves domains/random only via `/internal/*` and returns `api_key_required` to non-browser clients even with the `av` cookie; left in place as needs-a-human.
