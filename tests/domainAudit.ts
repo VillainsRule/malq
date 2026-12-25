@@ -43,6 +43,7 @@ await Promise.all(values.map(async (ProviderClass) => {
     try {
         const domainList = await provider.getDomains();
         const seenDomains: string[] = [];
+        if (typeof domainList !== 'object' || !Array.isArray(domainList)) throw new Error(`provider ${provider.constructor.name} returned invalid domain list: ${domainList}`);
         domainList.forEach((d) => {
             const psl = getPSL(d);
             if (seenDomains.includes(`${psl.prefix}|${psl.suffix.suffix}`) || blacklist.includes(psl.suffix.suffix)) return;
@@ -50,7 +51,7 @@ await Promise.all(values.map(async (ProviderClass) => {
 
             try {
                 new URL(`https://${d}`);
-            } catch (e) {
+            } catch {
                 console.error(`"${d}" is not a valid domain`);
                 return;
             }

@@ -136,6 +136,34 @@ Y osakan.tokyo
 Y disposemail.app
 Y sengare.art
 Y tm-mails.com
+Y emailqin.web.id
+Y 3mail.pw
+Y apex.abdelaziz.xyz
+Y bansosmail.com
+Y duckmail.qinnaonao.com
+Y cryqiqi.web.id
+Y gomail.id
+Y thatmails.com
+Y luuvan.site
+Y lyly.pro
+Y temp.beneviento.my.id
+Y mail.hassanai.xyz
+Y tempmail.buzz
+Y generatoremail.com
+Y tempmail.cfd
+Y xgmail.bond
+Y mail966.co
+Y xrouter.biz.id
+Y mmail.com.tr
+Y yakuza.cam
+Y my0b.my.id
+Y tempmails.cc
+Y mydisposable.email
+Y zepslabs.space
+Y ikikmail.tech
+Y ipinwizz.biz.id
+Y premiumku.site
+Y remail.my.id
 
 N 0mail.pro [NXDOMAIN]
 N 0mail.app [1 domain]
@@ -280,6 +308,11 @@ N anarchygmail.com [timeout]
 N adultgalls.com [ntm]
 N arcadehearth.com [mirror] (tempmail.lol)
 N arrivalserver.com [NXDOMAIN]
+N abc-temp-2026.shop [signup]
+N abcd.pm [4 domains]
+N appcnnet.com [serverr]
+N asce.vn [timeout]
+N atamail.com [USECAP]
 
 N byom.de [1 domain]
 N burnermailbox.com [1 domain] (lwMessage)
@@ -331,6 +364,7 @@ N burnermail.pro [3 domains]
 N birdtemp.com [timeout]
 N barconic.org [mirror] (tempmail.lol)
 N brimac.net [parked]
+N buttrialan.my.id [nosel]
 
 N chat-tempmail.com [signup]
 N crazymailing.com [4 domains]
@@ -372,6 +406,8 @@ N clova.email [signup]
 N cleantempmail.com [turnstile]
 N cair.eu.cc [3 domains]
 N cecey.my.id [3 domains]
+N cfp.org.lr [signup]
+N coremailiq.com [signup]
 
 N dropmailer.net [parked]
 N dispoemail.org [2 domains]
@@ -453,6 +489,7 @@ N duckzmail.com [broken]
 N destroy.network [turnstile]
 N disposemail.xyz [redirect] (disposemail.app)
 N directnic.com [ntm]
+N dalnet.my.id [nosel]
 
 N emltmp.com [serverr]
 N easytrashmail.eu [serverr]
@@ -535,6 +572,12 @@ N emailqu.com [0 domains]
 N emailct.com [5 domains] (lwMessage)
 N email-temporaire.fr [5 domains] (lwMessage)
 N eye-mail.net [blank]
+N emailgenerator.pro [nosel]
+N edu.jiaopilot.com [1 domain]
+N emailsementara.id [4 domains]
+N ethereal.email [tester]
+N expressmm.cyou [NXDOMAIN]
+N elevatmail.com [signup]
 
 N fake.legal [4 domains]
 N fakemail.net [1 domain]
@@ -587,6 +630,9 @@ N fr.nf [ntm]
 N freeml.net [serverr]
 N faivelo.com [signup]
 N fastmulti.com [5 domains]
+N flash-mail.vaibhav.rs [1 domain]
+N fliked.live [5 domains]
+N fujienterprise.my.id [signup]
 
 N gmailcity.com [slop]
 N getnada.cc [mirror] (getnada.net)
@@ -636,6 +682,10 @@ N gocloudio.com [ntm]
 N grabmail.io [3 domains]
 N guerrillamail.com [5 domains] (6 of 11 domains: "Could not load the settings")
 N gloatinggoat.com [parked]
+N gmailmail.vip [4 domains]
+N grayfate.fun [signup]
+N galaxium.art [signup]
+N gamail.my.id [broken]
 
 N harakirimail.com [1 domain]
 N haribu.net [1 domain]
@@ -659,6 +709,7 @@ N hope-mail.com [NXDOMAIN]
 N host-my-mail.com [NXDOMAIN]
 N hostedmxserver.com [NXDOMAIN]
 N hubblehost.com [NXDOMAIN]
+N himeltemppro.xyz [2 domains] (lists 30+, only 2 receive mail)
 
 N improvmx.com [alias]
 N inboxkitten.com [1 domain]
@@ -697,6 +748,11 @@ N inbox.seyha.studio [signup]
 N inboxdome.com [1 domain]
 N ilovevietnam.cyou [5 domains]
 N iwanta.email [turnstile]
+N inbini.com [nosel]
+N inboundr.net [1 domain]
+N inbox.lisa.web.id [NXDOMAIN]
+N inboxanything.com [1 domain]
+N inboxapi.ai [PoW]
 
 N jonasleo.top [broken] (inrmail.info) (same temp-mailo.org)
 N jjk.app [WAF]
@@ -725,6 +781,8 @@ N kuku.lu [ntm]
 N krunsea.com [NXDOMAIN]
 N kuromee.com [NXDOMAIN]
 N kurumsaleposta.com [ntm]
+N kuse.dpdns.org [nosel]
+N karl.edu.eu.org [signup]
 
 N lroid.com [1 domain]
 N linshi-email.com [UAM]
@@ -744,6 +802,7 @@ N lookugly.com [serverr]
 N lambdaecho.com [timeout]
 N lanu.cn [blank]
 N lovepettoys.shop [ntm]
+N lambo.loc.cc [nosel]
 
 N mintemail.com [1 domain]
 N mails.org [turnstile]
@@ -982,6 +1041,15 @@ N m7mail.cc [NXDOMAIN] (no A record)
 N mailporary.com [4 domains]
 N mailprotect.be [ntm]
 N marchslurp.com [parked]
+N mail.homebased.my.id [5 domains]
+N mail.studiospro.my.id [2 domains]
+N mail2.uber.space [1 domain]
+N mailflat.net [signup]
+N mailfornet.com [0 domains]
+N mailgx.com [2 domains]
+N mailspot.xyz [signup]
+N mailwave.net [signup]
+N mercx.tech [3 domains]
 
 N notletters.com [signup]
 N noopmail.org [nosel]
@@ -1042,6 +1110,8 @@ N oxcs.net [ntm]
 N onehour.email [timeout]
 N oast.fun [ntm]
 N orifymail.com [5 domains]
+N obv44.world [PoW]
+N otpmail.vn [IP]
 
 N premiumisme.info [2 domains] (lwUpdate)
 N proxiedmail.com [alias]
@@ -1115,6 +1185,9 @@ N regery.net [NXDOMAIN]
 N rejecthost.com [NXDOMAIN]
 N rapidinbox.app [2 domains]
 N reusable.email [1 domain]
+N rendigital.site [5 domains]
+N runearc.com [signup]
+N rapidmail.work [signup]
 
 N segamail.com [1 domain]
 N spamok.com [1 domain]
@@ -1214,6 +1287,8 @@ N saga.my.id [NXDOMAIN]
 N sablereels.com [mirror] (tempmail.lol)
 N securemail.pro [parked]
 N sgm.ovh [mirror] (priyo.email)
+N send.io [1 domain]
+N shitpost.email [5 domains]
 
 N temp2mail.top [timeout]
 N tmail.delivery [signup]
@@ -1763,6 +1838,18 @@ N throwinbox.com [5 domains]
 N tempmail.id.vn [4 domains]
 N tempmailc.com [3 domains]
 N tmail.fomayan.org [NXDOMAIN]
+N temfex.com [USECAP]
+N temp-mail-gmail.com [4 domains]
+N temp-mail-now.com [2 domains]
+N temp-mail.in [nosel]
+N temp-mailx.com [1 domain]
+N tempatmail.com [signup]
+N tempbox.cv [turnstile]
+N tempik.limzykun.bond [1 domain]
+N tempmails.us [1 domain] (lists 30, subdomains can't be claimed)
+N temporary-email.com [turnstile] [1 domain]
+N tmail.arimadigital.co.id [5 domains]
+N tempinbox.solutions [broken]
 
 N unlimitmail.com [signup]
 N unstablemail.com [NXDOMAIN]
@@ -1780,6 +1867,7 @@ N upliftnow.com [parked]
 N unaux.com [ntm]
 N usmailz.com [NXDOMAIN]
 N usmail.my.id [serverr]
+N unme.edu.pl [5 domains]
 
 N vsmailpro.com [NXDOMAIN]
 N vmail.dev [turnstile]
@@ -1806,6 +1894,7 @@ N v6.army [NXDOMAIN]
 N volkai.cloud [serverr]
 N voltmail.my.id [1 domain]
 N vn.mail.box [NXDOMAIN]
+N voidash.com [5 domains]
 
 N wp-temp-mail.com [slop]
 N wabblywabble.com [NXDOMAIN]
@@ -1833,6 +1922,7 @@ N ws.ws [ntm]
 N wegwerfemail.de [redirect] (muellmail.com)
 N web.id [ntm]
 N weptan.com [mirror] (365hmail.com)
+N wetempmail.com [4 domains]
 
 N xeramail.com [turnstile]
 N xm.cd [signup]
@@ -1867,6 +1957,7 @@ N yopmail.net [mirror] (yopmail.com)
 N ypmail.webarnak.fr.eu.org [NXDOMAIN]
 N yurtmail.com [NXDOMAIN]
 N yisenmail.cc [NXDOMAIN]
+N yesmail.online [5 domains]
 
 N zemail.me [2 domains]
 N zhimail.xyz [4 domains] (laravel)

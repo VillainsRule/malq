@@ -57,6 +57,7 @@ const latestFullVersion = applicableReleases.find(e => e.fraction === highestFra
 export const chromeVersion = latestFullVersion.split('.')[0];
 
 const wafFetch = (inputUrl: string, options: WafFetchOptions = {}): Promise<WafFetchResponse> =>
+    // oxlint-disable-next-line no-async-promise-executor
     new Promise(async (resolve, reject) => {
         const url = new URL(inputUrl);
 

@@ -16,12 +16,14 @@ Each script scrapes a public disposable-email list and prints domains that aren'
 | `bun vectors/browserinfo.ts` | deviceandbrowserinfo.com | plain fetch |
 | `bun vectors/checkmail.ts` | check-mail.org | paginated |
 | `bun vectors/bouncecheck.ts` | bouncecheck.email | paginated |
+| `bun vectors/fakefilter.ts` | 7c/fakefilter (GitHub) | one JSON file |
+| `bun vectors/stopreg.ts` | stopreg.com | launches a browser (CDP) to pass Cloudflare |
 | `bun vectors/addrly.ts` | addrly.io | launches a browser (CDP) to pass Cloudflare |
 | `bun vectors/usercheck.ts` | usercheck.com | launches a browser; heavily ratelimited |
 | `bun tests/vect.ts` | all of the above except addrly | runs them in sequence |
 
-**usercheck and addrly are not sustainable unattended** — they need a real browser and usercheck
-ratelimits constantly. In automation, run the plain-fetch vectors; skip usercheck/addrly unless asked.
+**usercheck, stopreg and addrly are not sustainable unattended** — they need a real browser and usercheck
+ratelimits constantly. In automation, run the plain-fetch vectors; skip usercheck/stopreg/addrly unless asked.
 
 ## Vet
 

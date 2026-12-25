@@ -25,3 +25,8 @@ Hard-won, one line each. Add to this when something cost you time.
 - sengare.art's message API returns 402 without the `X-Web-Token` header; the token is inlined in the homepage as `__ST_WT`.
 - akses.email now serves domains/random only via `/internal/*` and returns `api_key_required` to non-browser clients even with the `av` cookie; left in place as needs-a-human.
 - A bare mail domain may answer on `http://mail.<domain>`; a BananaCrumbs notice there means it belongs to tempmail.lol.
+- TanStack Start sites call `/_serverFn/<hash>` and hashes change on deploy: read them from the current JS bundle (bansosmail.com).
+- apex.abdelaziz.xyz serves a certificate for another name, so every request there needs `tls: { rejectUnauthorized: false }`.
+- tempmails.cc: the guest mailbox cookie is only issued to navigation requests and allows 15 message opens, so take a fresh one per inbox.
+- An API answering `invalid or missing API key` may only want a same-site `referer` or some other browsr cookie (xgmail.bond).
+- cloudflare_temp_email's `/open_api/settings` can say anonymous creation is on while `/api/new_address` still 403s: try creating before writing a provider (karl.edu.eu.org).
