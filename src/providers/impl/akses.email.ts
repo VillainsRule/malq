@@ -3,43 +3,54 @@ import { fish } from '@/util/util';
 import type { Mail, ProviderImpl } from '../Provider';
 
 export default class akses$email implements ProviderImpl {
-    async getDomains(): Promise<string[]> {
-        const req = await fish('http://akses.email/');
-        const res = await req.text();
+    cookie: string = '';
 
-        return res.match(/data-domains="(.*?)"/)![1].split(',');
+    async getDomains(): Promise<string[]> {
+        const c = await fish('http://akses.email/');
+
+        const req = await fish('https://akses.email/internal/domains', {
+            headers: {
+                'cookie': c.headers.get('set-cookie')!,
+                'referer': 'https://akses.email/',
+                'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36'
+            }
+        });
+        const res = await req.json() as { domains: string[] };
+
+        return res.domains;
     }
 
-    async createInbox(address: string): Promise<void> {
-        const [username, domain] = address.split('@');
-
-        await fish('http://akses.email/api/mail/custom', {
-            method: 'POST',
-            headers: { 'content-type': 'application/json' },
-            body: JSON.stringify({ username, domain })
-        });
+    async createInbox(_address: string): Promise<void> {
+        const c = await fish('http://akses.email/');
+        this.cookie = c.headers.get('set-cookie')!;
     }
 
     async getMail(address: string): Promise<Mail[]> {
-        const req = await fish(`http://akses.email/api/mail/inbox/${encodeURIComponent(address)}`);
+        const req = await fish(`http://akses.email/internal/inbox/${encodeURIComponent(address)}?v=`, {
+            headers: {
+                'cookie': this.cookie,
+                'referer': 'https://akses.email/' + address,
+                'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36'
+            }
+        });
         const res = await req.json() as {
-            emails: {
+            mails: {
                 id: string,
                 from: string,
                 subject: string,
                 html: string,
                 text: string,
-                date: string
+                ts: number
             }[]
         };
 
-        return res.emails.map((email) => ({
+        return res.mails.map((email) => ({
             id: email.id,
             from: email.from,
             to: address,
             subject: email.subject,
             body: email.html || email.text,
-            date: new Date(email.date).getTime()
+            date: email.ts
         }));
     }
 }
