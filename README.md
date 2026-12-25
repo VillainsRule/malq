@@ -1,6 +1,6 @@
 <div align='center'>
     <h1>malq</h1>
-    <h3>the simplest temporary mail API. 2000 domains, 40 providers, 2 endpoints, and 0 credentials!</h3>
+    <h3>the simplest temporary mail API. 2500 domains, 100 providers, 2 endpoints, and 0 credentials!</h3>
 </div>
 
 <br>

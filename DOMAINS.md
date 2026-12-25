@@ -75,7 +75,6 @@ Y moakt.com
 Y rootsh.com
 Y priyo.email
 Y mail.paicha.cloud
-Y tempmail.io.vn
 Y txen.de
 Y cs.email
 Y nguyendoll.com
