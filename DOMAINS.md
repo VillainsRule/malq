@@ -9,18 +9,6 @@ write reference:
 - mailfetch - tempmail.io.vn
 
 to do:
-- vookmail.com
-- tmailku.com
-- ti.io.vn
-- tempmailnet.com
-- tempmail.beer
-- tempinboxes.com
-- nitromail.co
-- mailware.app
-- mailnova.space
-- mail-mx.org
-- kuyang.id
-- howtageek.com
 
 **ERROR CODES:**
 - [C] NXDOMAIN: domain doesn't exist
@@ -159,6 +147,12 @@ Y ikikmail.tech
 Y ipinwizz.biz.id
 Y premiumku.site
 Y remail.my.id
+Y tmailku.com
+Y ti.io.vn
+Y tempmailnet.com
+Y tempmail.beer
+Y mailware.app
+Y kuyang.id
 
 N 0mail.pro [NXDOMAIN]
 N 0mail.app [1 domain]
@@ -707,6 +701,7 @@ N host-my-mail.com [NXDOMAIN]
 N hostedmxserver.com [NXDOMAIN]
 N hubblehost.com [NXDOMAIN]
 N himeltemppro.xyz [2 domains] (lists 30+, only 2 receive mail)
+N howtageek.com [nosel]
 
 N improvmx.com [alias]
 N inboxkitten.com [1 domain]
@@ -1048,6 +1043,8 @@ N mailspot.xyz [signup]
 N mailwave.net [signup]
 N mercx.tech [3 domains]
 N m2bp.com [NXDOMAIN]
+N mailnova.space [parked]
+N mail-mx.org [websocket]
 
 N notletters.com [signup]
 N noopmail.org [nosel]
@@ -1084,6 +1081,7 @@ N net-bizz.com [serverr]
 N nomail.goole.my.id [3 domains]
 N noxtemp.xyz [3 domains]
 N neighbours.sh [NXDOMAIN]
+N nitromail.co [NXDOMAIN]
 
 N onesecmail.xyz [parked]
 N onetimeinbox.com [4 domains]
@@ -1851,6 +1849,7 @@ N tmail.arimadigital.co.id [5 domains]
 N tempinbox.solutions [broken]
 N tempmail.buzz [turnstile]
 N trytempmail.top [signup] (message bodies require login)
+N tempinboxes.com [broken] (lwUpdate)
 
 N unlimitmail.com [signup]
 N unstablemail.com [NXDOMAIN]
@@ -1896,6 +1895,7 @@ N volkai.cloud [serverr]
 N voltmail.my.id [1 domain]
 N vn.mail.box [NXDOMAIN]
 N voidash.com [5 domains]
+N vookmail.com [recaptcha]
 
 N wp-temp-mail.com [slop]
 N wabblywabble.com [NXDOMAIN]

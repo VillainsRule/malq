@@ -43,7 +43,7 @@ export default class example$com implements ProviderImpl {
   it as the provider name, so a copy-pasted class mislabels the provider.
 - `getDomains()` returns usable domains only. Filter junk: a loose `<option value=` regex often also
   catches language pickers (`en`, `vi`, …).
-- `createInbox(address)` does session setup; if none is needed, the body is `void 0;`.
+- `createInbox(address)` does session setup; if none is needed, the body is `void 0;` and the parameter name is changed to `_address` so that IDEs don't complain.
 - `getMail(address)` returns every mail in the inbox, newest or oldest first is fine. If bodies need a
   second request, fetch only ids missing from `bodies` and cache them.
 - `Mail.date` is ms since epoch, EST-normalized — see [helpers.md](helpers.md#toest).

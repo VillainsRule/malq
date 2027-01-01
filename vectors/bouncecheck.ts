@@ -1,6 +1,8 @@
 const IGNORE_LIST = [
     '215.im', // vip.215.im
-    'chatgpt.org.uk' // mail.chatgpt.org.uk
+    'chatgpt.org.uk', // mail.chatgpt.org.uk
+    'io.vn', // second level tld
+
 ];
 
 import fs from 'fs';
