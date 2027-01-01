@@ -35,3 +35,7 @@ Hard-won, one line each. Add to this when something cost you time.
 - A create endpoint behind a rate-triggered captcha may have an open-by-name sibling without one (tmail.meofb.com `/api/mailboxes/open`).
 - Signed APIs are often a plain HMAC with the key in the bundle: hook `crypto.subtle` in the browser to capture key and message (flashmail.biz.id).
 - cloudflare_temp_email can force a username prefix (`prefix` in `/open_api/settings`) even with `enablePrefix: false`: compare the returned `address` with the requested one (inbox.jzqkwl.com).
+- `window.check_recaptcha = true` on laravel sites is a template variable; only a loaded reCAPTCHA script or site key means a captcha is active (1mail.lt, run2mail.com).
+- spoofmail.de message bodies are at `/api/mailbox/read?id=m<id>`: the id takes the DOM element's `m` prefix.
+- atamail.com shows a math captcha after a few mailboxes from one IP: `USECAP`, even though the first creates succeed.
+- Auditing the whole ledger: bulk-probe every `N` domain with a script first, then review the compact records instead of fetching pages one by one.

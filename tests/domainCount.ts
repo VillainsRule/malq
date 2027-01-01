@@ -21,8 +21,8 @@ await Promise.all(domains.map(async (line, i) => {
         if (!provider) return;
         if (!path[provider]) return console.log(`domain ${domain} has an unknown provider: ${provider}`);
 
-        const r = await fetch('https://' + domain + path[provider], { signal: AbortSignal.timeout(5000) });
-        const res = await r.text();
+        const res = await fetch('https://' + domain + path[provider], { signal: AbortSignal.timeout(5000) }).then(r => r.ok ? r.text() : null).catch(() => null);
+        if (res === null) return console.log(`domain ${domain} could not be fetched`);
         let numDomains = 0;
 
         if (provider === 'laravel' || provider === 'laravel2') {

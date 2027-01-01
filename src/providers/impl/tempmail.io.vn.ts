@@ -2,7 +2,6 @@ import { fish } from '@/util/util';
 
 import type { Mail, ProviderImpl } from '../Provider';
 
-const api = 'https://api.tempmail.io.vn/v1';
 const headers = { 'accept': 'application/json', 'content-type': 'application/json', 'origin': 'https://tempmail.io.vn', 'referer': 'https://tempmail.io.vn/' };
 
 export default class tempmail$io$vn implements ProviderImpl {
@@ -11,7 +10,7 @@ export default class tempmail$io$vn implements ProviderImpl {
     $token = '';
 
     async getDomains(): Promise<string[]> {
-        const req = await fish(`${api}/domains`, { headers });
+        const req = await fish('https://api.tempmail.io.vn/v1/domains', { headers });
         const res = await req.json() as { domains: { name: string }[] };
 
         return res.domains.map(d => d.name);
@@ -20,7 +19,7 @@ export default class tempmail$io$vn implements ProviderImpl {
     async createInbox(address: string): Promise<void> {
         const [alias, domain] = address.split('@');
 
-        const req = await fish(`${api}/inboxes`, { method: 'POST', headers, body: JSON.stringify({ alias, domain }) });
+        const req = await fish('https://api.tempmail.io.vn/v1/inboxes', { method: 'POST', headers, body: JSON.stringify({ alias, domain }) });
         const res = await req.json() as { token?: string, error?: { message?: string } };
         if (!res.token) throw new Error(`tempmail.io.vn inbox creation failed: ${res.error?.message ?? req.status}`);
 
@@ -28,7 +27,7 @@ export default class tempmail$io$vn implements ProviderImpl {
     }
 
     async getMail(address: string): Promise<Mail[]> {
-        const req = await fish(`${api}/inboxes/${encodeURIComponent(this.$token)}/messages`, { headers });
+        const req = await fish(`https://api.tempmail.io.vn/v1/inboxes/${encodeURIComponent(this.$token)}/messages`, { headers });
         const res = await req.json() as {
             messages: {
                 id: string,
@@ -41,7 +40,7 @@ export default class tempmail$io$vn implements ProviderImpl {
 
         return Promise.all(res.messages.map(async (email) => {
             if (!this.bodies[email.id]) {
-                const bodyReq = await fish(`${api}/inboxes/${encodeURIComponent(this.$token)}/messages/${encodeURIComponent(email.id)}`, { headers });
+                const bodyReq = await fish(`https://api.tempmail.io.vn/v1/inboxes/${encodeURIComponent(this.$token)}/messages/${encodeURIComponent(email.id)}`, { headers });
                 const bodyRes = await bodyReq.json() as { content?: string, html?: string, text?: string };
                 const body = bodyRes.html || bodyRes.content || bodyRes.text || '';
                 if (body) this.bodies[email.id] = body;
