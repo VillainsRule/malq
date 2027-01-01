@@ -360,6 +360,7 @@ N birdtemp.com [timeout]
 N barconic.org [mirror] (tempmail.lol)
 N brimac.net [parked]
 N buttrialan.my.id [nosel]
+N beavis99.net [NXDOMAIN]
 
 N chat-tempmail.com [signup]
 N crazymailing.com [4 domains]
@@ -1046,6 +1047,7 @@ N mailgx.com [2 domains]
 N mailspot.xyz [signup]
 N mailwave.net [signup]
 N mercx.tech [3 domains]
+N m2bp.com [NXDOMAIN]
 
 N notletters.com [signup]
 N noopmail.org [nosel]
