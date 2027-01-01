@@ -42,7 +42,7 @@ export default class premiumku$site implements ProviderImpl {
                 to: address,
                 subject: email.subject,
                 body: this.bodies[email.id],
-                date: new Date(email.date.replace(/(\d+)\/(\d+)\/(\d+), (\d+)\.(\d+)\.(\d+)/, '$3-$2-$1T$4:$5:$6+07:00')).getTime()
+                date: new Date(email.date.replace(/(\d+)\/(\d+)\/(\d+), (\d+)\.(\d+)\.(\d+)/, (_, d, m, y, h, i, s) => `${y}-${m.padStart(2, '0')}-${d.padStart(2, '0')}T${h.padStart(2, '0')}:${i}:${s}+07:00`)).getTime()
             };
         }));
     }

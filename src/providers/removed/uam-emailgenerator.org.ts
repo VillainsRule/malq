@@ -1,4 +1,4 @@
-import laravelCommons from './_constructor';
+import laravelCommons from '../impl/laravel/_constructor';
 
 export default class emailgenerator$org extends laravelCommons {
     domain = 'www.emailgenerator.org';

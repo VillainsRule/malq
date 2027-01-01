@@ -93,12 +93,10 @@ Y anonymmail.net
 Y aaa53nhanmaizzzz.com
 Y gomax2025.com
 Y inboxburn.com
-Y trytempmail.top
 Y edumailfree.com
 Y mailregcl.com
 Y mailforspams.com
 Y tempmailapi.io.vn
-Y neighbours.sh
 Y emailkilat.com
 Y waroengmail.com
 Y aksesemail.my.id
@@ -117,7 +115,6 @@ Y kvlarapps.cloud
 Y mailmedi.com
 Y mail.123nhh.de
 Y vfotp.com
-Y emailgenerator.org
 Y mohmal.com
 Y mockemail.com
 Y sacistudio.xyz
@@ -147,7 +144,6 @@ Y luuvan.site
 Y lyly.pro
 Y temp.beneviento.my.id
 Y mail.hassanai.xyz
-Y tempmail.buzz
 Y generatoremail.com
 Y tempmail.cfd
 Y xgmail.bond
@@ -577,6 +573,7 @@ N emailsementara.id [4 domains]
 N ethereal.email [tester]
 N expressmm.cyou [NXDOMAIN]
 N elevatmail.com [signup]
+N emailgenerator.org [UAM]
 
 N fake.legal [4 domains]
 N fakemail.net [1 domain]
@@ -1084,6 +1081,7 @@ N neo.space [ntm]
 N net-bizz.com [serverr]
 N nomail.goole.my.id [3 domains]
 N noxtemp.xyz [3 domains]
+N neighbours.sh [NXDOMAIN]
 
 N onesecmail.xyz [parked]
 N onetimeinbox.com [4 domains]
@@ -1849,6 +1847,8 @@ N tempmails.us [1 domain] (lists 30, subdomains can't be claimed)
 N temporary-email.com [turnstile] [1 domain]
 N tmail.arimadigital.co.id [5 domains]
 N tempinbox.solutions [broken]
+N tempmail.buzz [turnstile]
+N trytempmail.top [signup] (message bodies require login)
 
 N unlimitmail.com [signup]
 N unstablemail.com [NXDOMAIN]

@@ -30,3 +30,4 @@ Hard-won, one line each. Add to this when something cost you time.
 - tempmails.cc: the guest mailbox cookie is only issued to navigation requests and allows 15 message opens, so take a fresh one per inbox.
 - An API answering `invalid or missing API key` may only want a same-site `referer` or some other browsr cookie (xgmail.bond).
 - cloudflare_temp_email's `/open_api/settings` can say anonymous creation is on while `/api/new_address` still 403s: try creating before writing a provider (karl.edu.eu.org).
+- Year-less dates (aaa53nhanmaizzzz.com): use `getUTCFullYear()`, local year lags the server around New Year.
