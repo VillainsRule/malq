@@ -32,3 +32,6 @@ Hard-won, one line each. Add to this when something cost you time.
 - cloudflare_temp_email's `/open_api/settings` can say anonymous creation is on while `/api/new_address` still 403s: try creating before writing a provider (karl.edu.eu.org).
 - Year-less dates (aaa53nhanmaizzzz.com): use `getUTCFullYear()`, local year lags the server around New Year.
 - Many listed domains can have no MX at all while the site still offers them; check `dig MX` before debugging a provider's mail parsing (tempmail.beer, ti.io.vn, tempinboxes.com).
+- A create endpoint behind a rate-triggered captcha may have an open-by-name sibling without one (tmail.meofb.com `/api/mailboxes/open`).
+- Signed APIs are often a plain HMAC with the key in the bundle: hook `crypto.subtle` in the browser to capture key and message (flashmail.biz.id).
+- cloudflare_temp_email can force a username prefix (`prefix` in `/open_api/settings`) even with `enablePrefix: false`: compare the returned `address` with the requested one (inbox.jzqkwl.com).

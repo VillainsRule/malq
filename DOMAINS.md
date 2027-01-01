@@ -153,6 +153,26 @@ Y tempmailnet.com
 Y tempmail.beer
 Y mailware.app
 Y kuyang.id
+Y tempmail.vladkuznetsov996.workers.dev
+Y tempmailquick.store
+Y tempyx.top
+Y tmail.meofb.com
+Y wow-email.live
+Y xmail.free.ai.id
+Y adressejetable.fr
+Y botmail.site
+Y daviduwe.web.id
+Y emailkita.my.id
+Y fernn.email
+Y flashmail.biz.id
+Y fxmail.my.id
+Y fxstore.my.id
+Y hidupjokowi.my.id
+Y mail.verssache.dev
+Y minekeneko.my.id
+Y nullspam.info
+Y rbpremium.biz.id
+Y rokenaja.my.id
 
 N 0mail.pro [NXDOMAIN]
 N 0mail.app [1 domain]
@@ -302,6 +322,7 @@ N abcd.pm [4 domains]
 N appcnnet.com [serverr]
 N asce.vn [timeout]
 N atamail.com [USECAP]
+N appmaildev.com [tester]
 
 N byom.de [1 domain]
 N burnermailbox.com [1 domain] (lwMessage)
@@ -480,6 +501,7 @@ N destroy.network [turnstile]
 N disposemail.xyz [redirect] (disposemail.app)
 N directnic.com [ntm]
 N dalnet.my.id [nosel]
+N demonmail.tech [5 domains]
 
 N emltmp.com [serverr]
 N easytrashmail.eu [serverr]
@@ -569,6 +591,7 @@ N ethereal.email [tester]
 N expressmm.cyou [NXDOMAIN]
 N elevatmail.com [signup]
 N emailgenerator.org [UAM]
+N elektrine.com [PoW]
 
 N fake.legal [4 domains]
 N fakemail.net [1 domain]
@@ -677,6 +700,7 @@ N gmailmail.vip [4 domains]
 N grayfate.fun [signup]
 N galaxium.art [signup]
 N gamail.my.id [broken]
+N giemail.cv [turnstile]
 
 N harakirimail.com [1 domain]
 N haribu.net [1 domain]
@@ -702,6 +726,7 @@ N hostedmxserver.com [NXDOMAIN]
 N hubblehost.com [NXDOMAIN]
 N himeltemppro.xyz [2 domains] (lists 30+, only 2 receive mail)
 N howtageek.com [nosel]
+N hanzo.bond [signup]
 
 N improvmx.com [alias]
 N inboxkitten.com [1 domain]
@@ -745,6 +770,8 @@ N inboundr.net [1 domain]
 N inbox.lisa.web.id [NXDOMAIN]
 N inboxanything.com [1 domain]
 N inboxapi.ai [PoW]
+N ikona-oni.com [ntm] (TempMail page 404s)
+N inbox.jzqkwl.com [nosel]
 
 N jonasleo.top [broken] (inrmail.info) (same temp-mailo.org)
 N jjk.app [WAF]
@@ -1045,6 +1072,9 @@ N mercx.tech [3 domains]
 N m2bp.com [NXDOMAIN]
 N mailnova.space [parked]
 N mail-mx.org [websocket]
+N mail.potefura.jp [NXDOMAIN]
+N mail.sableqube.sbs [3 domains]
+N mail.xiuvi.cn [2 domains]
 
 N notletters.com [signup]
 N noopmail.org [nosel]
@@ -1157,6 +1187,7 @@ N quik.email [parked]
 N quickmails.eu [broken] (viewmail.asia)
 N qaz.im [nosel]
 N quick-tmail.com [4 domains]
+N qtpmail.com [nosel]
 
 N rainmail.xyz [2 domains]
 N receivemail.org [4 domains]
@@ -1850,6 +1881,12 @@ N tempinbox.solutions [broken]
 N tempmail.buzz [turnstile]
 N trytempmail.top [signup] (message bodies require login)
 N tempinboxes.com [broken] (lwUpdate)
+N tempmail1s.com [turnstile]
+N tempmailkey.com [nosel]
+N tempmailzero.com [2 domains] (laravel)
+N timail.ir [1 domain]
+N tempfox.app [3 domains]
+N tempmail.arxpays.com [1 domain]
 
 N unlimitmail.com [signup]
 N unstablemail.com [NXDOMAIN]
