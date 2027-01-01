@@ -6,6 +6,7 @@ bun.lock
 .env
 *.txt
 health.json
+tracker*
 
 # macos
 .DS_Store
